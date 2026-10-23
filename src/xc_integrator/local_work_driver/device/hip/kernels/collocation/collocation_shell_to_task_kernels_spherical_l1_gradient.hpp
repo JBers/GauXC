@@ -20,7 +20,7 @@
 namespace GauXC {
 
 
-__global__ __launch_bounds__(256,2) void collocation_device_shell_to_task_kernel_spherical_gradient_1(
+__global__ __launch_bounds__(256,1) void collocation_device_shell_to_task_kernel_spherical_gradient_1(
   uint32_t                        nshell,
   ShellToTaskDevice* __restrict__ shell_to_task,
   XCDeviceTask*      __restrict__ device_tasks
