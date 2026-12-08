@@ -20,7 +20,7 @@ Scheme1DataBase::Scheme1DataBase(const DeviceRuntimeEnvironment& rt) :
   base_type(rt) {
 
   if( device_backend_ ) 
-    device_backend_->create_blas_queue_pool(4);
+    device_backend_->create_blas_queue_pool(6);
 
 }
 
