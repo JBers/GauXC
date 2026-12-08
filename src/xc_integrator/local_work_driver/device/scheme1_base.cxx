@@ -1990,10 +1990,25 @@ void AoSScheme1Base::inc_potential_dks_impl( XCDeviceData* _data, density_id den
     default:
       GAUXC_GENERIC_EXCEPTION( "inc_potential_dks_impl: invalid density selected" );
   }
+
+  #ifdef GAUXC_HAS_CUDA
   auto do_syr2k = [&]( auto& handle, size_t npts, size_t nbe, auto* bf_ptr, auto* zptr, double fac, auto* v_ptr, double SS_fac ) {
     syr2k( handle, DeviceBlasUplo::Lower, DeviceBlasOp::Trans, nbe, npts, SS_fac, bf_ptr, npts,
       zptr, npts, fac, v_ptr, nbe ); 
   };
+  #endif
+  
+  #ifdef GAUXC_HAS_HIP
+  auto do_syr2k = [&]( auto& handle, size_t npts, size_t nbe, auto* bf_ptr, auto* zptr, double fac, auto* v_ptr, double SS_fac ) {
+    // 1. v_ptr = SS_fac * bf_ptr^T * zptr + fac * v_ptr
+    gemm( handle, DeviceBlasOp::Trans, DeviceBlasOp::NoTrans,
+          nbe, nbe, npts, SS_fac, bf_ptr, npts, zptr, npts, fac, v_ptr, nbe );
+
+    // 2. v_ptr = SS_fac * zptr^T * bf_ptr + 1.0 * v_ptr
+    gemm( handle, DeviceBlasOp::Trans, DeviceBlasOp::NoTrans,
+          nbe, nbe, npts, SS_fac, zptr, npts, bf_ptr, npts, 1.0, v_ptr, nbe );
+  };
+  #endif
 
   // Launch SYR2K in round robin
   const auto n_blas_streams = data->device_backend_->blas_pool_size();
