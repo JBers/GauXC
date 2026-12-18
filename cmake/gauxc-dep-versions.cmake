@@ -8,7 +8,7 @@ set( GAUXC_CUTLASS_REPOSITORY https://github.com/NVIDIA/cutlass.git )
 set( GAUXC_CUTLASS_REVISION v2.10.0 )
 
 set( GAUXC_EXCHCXX_REPOSITORY https://github.com/JBers/ExchCXX.git )
-set( GAUXC_EXCHCXX_REVISION   hip )
+set( GAUXC_EXCHCXX_REVISION   9f2ae8a82683680bffe2bae6410bd09159cb105a )
 
 set( GAUXC_GAU2GRID_REPOSITORY https://github.com/psi4/gau2grid.git )
 set( GAUXC_GAU2GRID_REVISION   v2.0.9 )
